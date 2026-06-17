@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>شكراً معلم محمد 🌟</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;700;900&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold:    #C8A84B;
+      --gold-lt: #F0D78C;
+      --cream:   #FDF8EE;
+      --ink:     #1A1409;
+      --warm:    #7A3B1E;
+      --rose:    #E8A0A0;
+      --sage:    #6B8C6B;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'Cairo', sans-serif;
+      overflow-x: hidden;
+      direction: rtl;
+    }
+
+    /* ── PARTICLES ── */
+    #particles { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 3rem 1.5rem 5rem;
+      background: linear-gradient(160deg, #fff8e1 0%, #fdeec0 40%, #f8dda0 100%);
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .seal {
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      border: 4px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 0 0 8px rgba(200,168,75,.15), 0 0 40px rgba(200,168,75,.4);
+      animation: seal-pulse 3s ease-in-out infinite;
+    }
+    @keyframes seal-pulse {
+      0%,100% { box-shadow: 0 0 0 8px rgba(200,168,75,.15), 0 0 40px rgba(200,168,75,.4); }
+      50%      { box-shadow: 0 0 0 16px rgba(200,168,75,.08), 0 0 70px rgba(200,168,75,.6); }
+    }
+
+    .hero-eyebrow {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.1rem, 3vw, 1.6rem);
+      color: var(--warm);
+      letter-spacing: .04em;
+      margin-bottom: .6rem;
+      opacity: 0;
+      animation: fade-up .8s .3s forwards;
+    }
+    .hero-title {
+      font-family: 'Amiri', serif;
+      font-size: clamp(2.8rem, 8vw, 6rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink);
+      opacity: 0;
+      animation: fade-up .8s .55s forwards;
+    }
+    .hero-title span { color: var(--gold); }
+    .hero-sub {
+      font-family: 'Scheherazade New', serif;
+      font-size: clamp(1.3rem, 4vw, 2rem);
+      color: var(--warm);
+      margin-top: .8rem;
+      opacity: 0;
+      animation: fade-up .8s .8s forwards;
+    }
+    .hero-class {
+      margin-top: 1.4rem;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+      color: var(--sage);
+      opacity: 0;
+      animation: fade-up .8s 1s forwards;
+    }
+
+    .ribbon {
+      width: min(560px, 90%);
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 2rem auto;
+      opacity: 0;
+      animation: fade-up .8s 1.2s forwards;
+    }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: .4rem;
+      font-size: .85rem; letter-spacing: .05em;
+      color: var(--gold);
+      opacity: 0;
+      animation: fade-up .8s 1.6s forwards;
+    }
+    .scroll-cue .arrow { animation: bob 1.4s ease-in-out infinite; }
+    @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── LETTER ── */
+    .letter-section {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem 6rem;
+    }
+
+    .paper {
+      background: #fff;
+      border-radius: 4px;
+      padding: clamp(2rem, 6vw, 4rem) clamp(1.5rem, 6vw, 4rem);
+      box-shadow:
+        0 2px 4px rgba(0,0,0,.06),
+        0 8px 32px rgba(0,0,0,.08),
+        0 30px 60px rgba(0,0,0,.05);
+      position: relative;
+      border-top: 5px solid var(--gold);
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity .9s, transform .9s;
+    }
+    .paper.visible { opacity: 1; transform: translateY(0); }
+
+    .paper::before {
+      content: '';
+      position: absolute;
+      inset: 80px 0 40px;
+      background-image: repeating-linear-gradient(
+        transparent, transparent 31px, rgba(200,168,75,.12) 31px, rgba(200,168,75,.12) 32px
+      );
+      border-radius: 0 0 4px 4px;
+      pointer-events: none;
+    }
+
+    .paper::after {
+      content: '';
+      position: absolute;
+      top: 0; right: 70px; bottom: 0;
+      width: 1px;
+      background: rgba(232,160,160,.35);
+    }
+
+    .letter-date {
+      text-align: left;
+      font-style: italic;
+      color: #888;
+      font-size: .9rem;
+      margin-bottom: 2rem;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    .letter-greeting {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.3rem, 3.5vw, 1.8rem);
+      color: var(--warm);
+      margin-bottom: 1.6rem;
+      font-style: italic;
+    }
+
+    .letter-body {
+      font-family: 'Cairo', sans-serif;
+      font-size: clamp(.95rem, 2.2vw, 1.08rem);
+      line-height: 2.1;
+      color: #2c2215;
+    }
+
+    .letter-body p { margin-bottom: 1.4em; }
+
+    .letter-body p.highlight {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.05rem, 2.8vw, 1.3rem);
+      color: var(--warm);
+      font-style: italic;
+      border-right: 3px solid var(--gold);
+      border-left: none;
+      padding-right: 1.2rem;
+      padding-left: 0;
+    }
+
+    .signature-block {
+      margin-top: 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .sig-left { font-size: .9rem; color: #888; font-family: 'Cairo', sans-serif; }
+    .sig-right {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      color: var(--warm);
+      text-align: left;
+    }
+    .sig-right small { display: block; font-family: 'Cairo', sans-serif; font-size: .8rem; color: #888; letter-spacing: .1em; }
+
+    /* ── GALLERY ── */
+    .gallery-section {
+      position: relative; z-index: 1;
+      background: linear-gradient(180deg, #fff8e1 0%, #fdeec0 100%);
+      padding: 5rem 1.5rem;
+      text-align: center;
+    }
+
+    .section-label {
+      font-family: 'Amiri', serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      color: var(--warm);
+      margin-bottom: 1rem;
+    }
+    .section-divider {
+      width: 80px; height: 3px;
+      background: var(--gold);
+      margin: 0 auto 3rem;
+      border-radius: 2px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .photo-card {
+      position: relative;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 4px 20px rgba(0,0,0,.1);
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(30px) scale(.97);
+      transition: opacity .7s, transform .7s, box-shadow .35s;
+    }
+    .photo-card.visible { opacity: 1; transform: translateY(0) scale(1); }
+    .photo-card:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 14px 40px rgba(0,0,0,.16); }
+
+    .photo-placeholder {
+      width: 100%;
+      aspect-ratio: 4/3;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: .8rem;
+      font-size: 3rem;
+      background: linear-gradient(135deg, #fff3cc, #fde68a);
+      color: var(--gold);
+    }
+    .photo-card img {
+      width: 100%; aspect-ratio: 4/3;
+      object-fit: cover;
+      display: none;
+    }
+    .photo-card.has-image .photo-placeholder { display: none; }
+    .photo-card.has-image img { display: block; }
+
+    .photo-caption {
+      padding: .9rem 1rem;
+      font-size: .88rem;
+      color: #555;
+      font-family: 'Cairo', sans-serif;
+      border-top: 1px solid rgba(200,168,75,.2);
+    }
+
+    .upload-btn {
+      display: block;
+      width: calc(100% - 2rem);
+      margin: .8rem 1rem 1rem;
+      padding: .55rem 1rem;
+      background: var(--gold);
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      font-family: 'Cairo', sans-serif;
+      font-size: .88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .2s, transform .15s;
+    }
+    .upload-btn:hover { background: var(--warm); transform: scale(1.03); }
+    .upload-btn:active { transform: scale(.98); }
+    .file-input { display: none; }
+
+    /* ── HEARTS BURST ── */
+    .burst { position: fixed; inset: 0; pointer-events: none; z-index: 999; }
+    .burst-heart {
+      position: absolute;
+      font-size: 1.4rem;
+      animation: burst-fly 1.2s ease-out forwards;
+    }
+    @keyframes burst-fly {
+      0%   { transform: translate(0,0) scale(0); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(1.5); opacity: 0; }
+    }
+
+    /* ── CLOSING ── */
+    .closing {
+      position: relative; z-index: 1;
+      text-align: center;
+      padding: 5rem 1.5rem 7rem;
+      background: linear-gradient(160deg, #1a1409 0%, #3b2509 100%);
+      color: var(--gold-lt);
+      overflow: hidden;
+    }
+    .closing::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(200,168,75,.18) 0%, transparent 70%);
+    }
+    .closing-title {
+      font-family: 'Amiri', serif;
+      font-size: clamp(2rem, 6vw, 4rem);
+      font-style: italic;
+      line-height: 1.3;
+      position: relative;
+    }
+    .closing-title em { color: var(--rose); font-style: normal; }
+    .closing-sub {
+      font-family: 'Scheherazade New', serif;
+      font-size: clamp(1.2rem, 3.5vw, 2rem);
+      margin-top: 1.2rem;
+      opacity: .85;
+      position: relative;
+    }
+    .closing-class {
+      margin-top: 1rem;
+      font-size: .85rem;
+      letter-spacing: .15em;
+      opacity: .55;
+      position: relative;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    @keyframes shimmer {
+      0%   { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .shimmer-text {
+      background: linear-gradient(90deg, var(--gold-lt) 20%, #fff 50%, var(--gold-lt) 80%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 4s linear infinite;
+    }
+
+    footer {
+      position: relative; z-index: 1;
+      text-align: center;
+      padding: 1.5rem;
+      font-size: .85rem;
+      color: rgba(200,168,75,.6);
+      background: #100d05;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    .reveal { opacity: 0; transform: translateY(35px); transition: opacity .8s, transform .8s; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<!-- ──────────── الهيرو ──────────── -->
+<section class="hero">
+  <div class="seal">🏆</div>
+  <p class="hero-eyebrow">رسالة امتنان وتقدير</p>
+  <h1 class="hero-title">شكراً،<br><span>معلم&nbsp;محمد</span></h1>
+  <p class="hero-sub">غيّرت حياتنا — وأنت مش عارف.</p>
+  <div class="ribbon"></div>
+  <p class="hero-class">بكل احترام من · الصف السابع C · ٢٠٢٥ – ٢٠٢٦</p>
+
+  <div class="scroll-cue">
+    <span>اقرأ رسالتنا</span>
+    <span class="arrow">↓</span>
+  </div>
+</section>
+
+<!-- ──────────── الرسالة ──────────── -->
+<section class="letter-section">
+  <div class="paper" id="paper">
+    <p class="letter-date">يونيو ٢٠٢٦</p>
+    <p class="letter-greeting">معلم محمد الكريم،</p>
+
+    <div class="letter-body">
+      <p>
+        في المدارس فيه ناس بتوقف قدام اللوح وتشرح. وفيه ناس تانية بتدخل في عالمنا الحقيقي —
+        بتشوف مش بس الطالب، بتشوف الإنسان اللي بيتشكّل جوّاه. حضرتك يا معلم محمد دايماً
+        كنت من النوع التاني.
+      </p>
+
+      <p class="highlight">
+        "آمنت بينا قبل ما نؤمن بأنفسنا."
+      </p>
+
+      <p>
+        من أول يوم دخلت فيه علينا، حسينا بفرق. مش بس شرحت — سمعتنا. فضلت بعد الحصة لما
+        كنا مش فاهمين، وابتسمت لما حد منا فهم حاجة صعبة، وما عملتناش نحس إننا ناقصين
+        يوم بسبب إننا مش عارفين حاجة. الصبر ده والإنسانية دي، مش حنسيهم.
+      </p>
+
+      <p>
+        كتير من الأيام جينا مرهقين أو مشغولين بأفكار تانية — وفي دقايق معدودة معاك كنا
+        بنتفاعل وبنفهم وبنحس إننا قادرين. ده مش حاجة بتتعلم في أي جامعة — ده شخصيتك أنت.
+      </p>
+
+      <p class="highlight">
+        "كل سؤال ردّيت عليه بجد زرع فينا بذرة لسه بتكبر."
+      </p>
+
+      <p>
+        حطيت من نفسك في كل حصة — التحضير، المجهود، التفاصيل الصغيرة اللي كنت تفتكر إننا
+        مش شايفينها. شايفينها. دايماً كنا شايفينها. الأمثلة الزيادة اللي كنت تكتبها على
+        اللوح لمن كان محتاج وقت أكتر، والكلمة اللطيفة اللي كنت تقولها بهدوء لمن كان
+        بيتعب، والطريقة اللي خلّت كل واحد فينا يحس إنه مهم.
+      </p>
+
+      <p>
+        بسببك، في ناس منا اكتشفوا مواد ما كانوش يتخيلوا إنهم ممكن يحبّوها. بسببك،
+        في ناس لاقوا ثقتهم في نفسهم. وبسببك، كلنا بنخرج من السنة دي أكثر استعداداً
+        للدنيا مما كنا عليه لما دخلنا.
+      </p>
+
+      <p class="highlight">
+        "المعلم الحقيقي مش بس بيملّي العقول — بيفتح البصيرة. وحضرتك عملت الاتنين."
+      </p>
+
+      <p>
+        مفيش كلام بيكفي إنه يوصف قيمة حضرتك عند الصف السابع C. الرسالة دي مجرد
+        جزء صغير من الامتنان الكبير اللي بنحمله — امتنان هيفضل معانا بعد ما نبعد عن
+        الكورسات دي، وبعد ما نكبر، وبعد ما نبقى الناس اللي حضرتك قلتلنا إننا هنبقاها.
+      </p>
+
+      <p>
+        شكراً على تفانيك. شكراً على طيبتك. شكراً إنك اخترت كل يوم إنك تكون موجود
+        وجاهز — حتى في الأيام الصعبة.
+      </p>
+
+      <p style="font-family:'Amiri',serif; font-size:1.15rem; color:var(--warm);">
+        حضرتك كنت وهتفضل دايماً واحد من أهم الناس في حياتنا.
+      </p>
+
+      <p>
+        بكل احترام وتقدير،
+      </p>
+    </div>
+
+    <div class="signature-block">
+      <div class="sig-right">
+        الصف السابع C 🌟
+        <small>٢٠٢٥ – ٢٠٢٦</small>
+      </div>
+      <div class="sig-left">
+        <span>كُتبت باحترام حقيقي ✦</span><br>
+        <span style="font-size:.78rem; color:#aaa;">بالنيابة عن كل طالب في الصف السابع C</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────── الصور ──────────── -->
+<section class="gallery-section">
+  <p class="section-label reveal">ذكرياتنا معاك 📸</p>
+  <div class="section-divider reveal"></div>
+  <p class="reveal" style="color:#666; max-width:500px; margin:0 auto 2.5rem; font-size:.95rem; font-family:'Cairo',sans-serif;">
+    اضغط على الزر تحت كل إطار وضيف صورة — املوا الإطارات دي بأحلى الذكريات!
+  </p>
+
+  <div class="gallery-grid">
+
+    <div class="photo-card reveal" id="card1">
+      <div class="photo-placeholder">🏫<span style="font-size:1rem;color:#b8860b;">أضف صورة</span></div>
+      <img id="img1" src="" alt="ذكرى ١"/>
+      <p class="photo-caption" id="caption1">أول يوم مع معلم محمد ✨</p>
+      <button class="upload-btn" onclick="document.getElementById('file1').click()">📷 اعرض صورة ١</button>
+      <input class="file-input" type="file" id="file1" accept="image/*" onchange="loadPhoto('file1','img1','card1')"/>
+    </div>
+
+    <div class="photo-card reveal" id="card2">
+      <div class="photo-placeholder">⭐<span style="font-size:1rem;color:#b8860b;">أضف صورة</span></div>
+      <img id="img2" src="" alt="ذكرى ٢"/>
+      <p class="photo-caption" id="caption2">لحظات الفصل اللي مش هننساها 🌟</p>
+      <button class="upload-btn" onclick="document.getElementById('file2').click()">📷 اعرض صورة ٢</button>
+      <input class="file-input" type="file" id="file2" accept="image/*" onchange="loadPhoto('file2','img2','card2')"/>
+    </div>
+
+    <div class="photo-card reveal" id="card3">
+      <div class="photo-placeholder">🤝<span style="font-size:1rem;color:#b8860b;">أضف صورة</span></div>
+      <img id="img3" src="" alt="ذكرى ٣"/>
+      <p class="photo-caption" id="caption3">7C — دايماً مع بعض 💪</p>
+      <button class="upload-btn" onclick="document.getElementById('file3').click()">📷 اعرض صورة ٣</button>
+      <input class="file-input" type="file" id="file3" accept="image/*" onchange="loadPhoto('file3','img3','card3')"/>
+    </div>
+
+  </div>
+</section>
+
+<!-- ──────────── الختام ──────────── -->
+<section class="closing">
+  <h2 class="closing-title">
+    <span class="shimmer-text">معلم محمد، حضرتك</span><br>
+    <em>مش قابل للاستبدال.</em>
+  </h2>
+  <p class="closing-sub">شكراً على كل حاجة. 🌟</p>
+  <p class="closing-sub" style="font-family:'Cairo',sans-serif; font-size:clamp(1.1rem,3vw,1.6rem); font-weight:700; letter-spacing:.04em; margin-top:1.4rem; color:#ffccd5;">
+    هنفتكرك دايماً يا معلم محمد ❤️❤️
+  </p>
+  <p class="closing-class">الصف السابع C · ممتنون للأبد</p>
+</section>
+
+<!-- ──────────── أسماء الطلاب ──────────── -->
+<section style="background:#100d05; padding:4rem 1.5rem; text-align:center;">
+  <p style="font-family:'Amiri',serif; font-size:clamp(1.6rem,4vw,2.4rem); color:#C8A84B; margin-bottom:1.8rem;">
+    صُنعت بـ 🌟 من
+  </p>
+  <div id="names-grid" style="
+    display:flex; flex-wrap:wrap; justify-content:center; gap:.7rem 1.2rem;
+    max-width:700px; margin:0 auto;
+  ">
+    <span class="name-tag">حمزة الشريف</span>
+    <span class="name-tag">علي جعفر</span>
+    <span class="name-tag">مصطفى الملط</span>
+    <span class="name-tag">معاذ عيد</span>
+    <span class="name-tag">حمزة منصور</span>
+    <span class="name-tag">سليم عمرو</span>
+    <span class="name-tag">عمر خورشيد</span>
+    <span class="name-tag">يوسف سليمان</span>
+    <span class="name-tag">يوسف أبو النجا</span>
+    <span class="name-tag">حمزة الزهار</span>
+    <span class="name-tag">سيف علي</span>
+    <span class="name-tag">عمر عابد</span>
+    <span class="name-tag">إياد عاطف</span>
+    <span class="name-tag">حسن مصطفى</span>
+    <span class="name-tag">سعيد جاد</span>
+    <span class="name-tag">ياسين زكي</span>
+    <span class="name-tag">جيني سلمان</span>
+    <span class="name-tag">أروى فراج</span>
+    <span class="name-tag">نبيلة النحاس</span>
+    <span class="name-tag">خديجة أحمد</span>
+    <span class="name-tag">خديجة كورمز</span>
+    <span class="name-tag">شريفة غراب</span>
+    <span class="name-tag">زينة المرسي</span>
+    <span class="name-tag">روان شعلان</span>
+  </div>
+  <p style="margin-top:2rem; font-size:.78rem; letter-spacing:.1em; color:rgba(200,168,75,.35); font-family:'Cairo',sans-serif;">
+    الصف السابع C · ٢٠٢٥–٢٠٢٦
+  </p>
+</section>
+
+<style>
+  .name-tag {
+    display: inline-block;
+    padding: .4rem 1rem;
+    border: 1px solid rgba(200,168,75,.35);
+    border-radius: 999px;
+    color: #F0D78C;
+    font-family: 'Cairo', sans-serif;
+    font-size: .88rem;
+    font-weight: 700;
+    background: rgba(200,168,75,.07);
+    transition: background .25s, transform .2s, border-color .25s;
+    opacity: 0;
+    animation: name-pop .5s ease forwards;
+    animation-delay: var(--nd, 0s);
+  }
+  .name-tag:hover {
+    background: rgba(200,168,75,.22);
+    border-color: var(--gold);
+    transform: scale(1.08);
+  }
+  @keyframes name-pop {
+    from { opacity:0; transform:scale(.8) translateY(10px); }
+    to   { opacity:1; transform:scale(1) translateY(0); }
+  }
+</style>
+
+<footer>
+  صُنعت بـ 🌟 من الصف السابع C &nbsp;|&nbsp; ٢٠٢٥–٢٠٢٦
+</footer>
+
+<div class="burst" id="burst"></div>
+
+<script>
+/* ── PARTICLES ── */
+(function(){
+  const canvas = document.getElementById('particles');
+  const ctx    = canvas.getContext('2d');
+  let W, H, particles=[];
+
+  function resize(){ W=canvas.width=innerWidth; H=canvas.height=innerHeight; }
+  resize();
+  addEventListener('resize', resize);
+
+  const emojis = ['⭐','✨','💫','🌟','🏆','📚','✏️','🎓'];
+
+  function rand(a,b){ return a + Math.random()*(b-a); }
+
+  for(let i=0;i<38;i++){
+    particles.push({
+      x: rand(0,1), y: rand(0,1), vy: rand(.15,.4),
+      size: rand(10,22),
+      opacity: 0,
+      maxOpacity: rand(.35,.75),
+      fadeIn: rand(.01,.04),
+      emoji: emojis[Math.floor(Math.random()*emojis.length)],
+      phase: rand(0, Math.PI*2)
+    });
+  }
+
+  let t=0;
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    t+=.008;
+    particles.forEach(p=>{
+      p.y -= p.vy * .001;
+      if(p.y < -0.05){ p.y=1.05; p.x=rand(0,1); }
+      p.opacity = Math.min(p.maxOpacity, p.opacity + p.fadeIn);
+      const x = (p.x + Math.sin(t+p.phase)*.015)*W;
+      const y = p.y*H;
+      ctx.globalAlpha = p.opacity;
+      ctx.font = `${p.size}px serif`;
+      ctx.fillText(p.emoji, x, y);
+    });
+    ctx.globalAlpha=1;
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ── SCROLL REVEAL ── */
+const revealEls = document.querySelectorAll('.reveal, .paper, .photo-card');
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); }
+  });
+},{threshold:.15});
+revealEls.forEach(el=>io.observe(el));
+
+/* ── PHOTO LOADER + BURST ── */
+function loadPhoto(inputId, imgId, cardId){
+  const file = document.getElementById(inputId).files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = e=>{
+    const img  = document.getElementById(imgId);
+    const card = document.getElementById(cardId);
+    img.src = e.target.result;
+    card.classList.add('has-image');
+    spawnHearts(card);
+  };
+  reader.readAsDataURL(file);
+}
+
+function spawnHearts(card){
+  const burst = document.getElementById('burst');
+  const rect  = card.getBoundingClientRect();
+  const cx    = rect.left + rect.width/2;
+  const cy    = rect.top  + rect.height/2;
+  const items = ['🌟','⭐','✨','💫','🏆','📚','🎓','💛','❤️'];
+
+  for(let i=0;i<22;i++){
+    const el   = document.createElement('span');
+    const angle= rand(0, Math.PI*2);
+    const dist = rand(80,220);
+    el.className = 'burst-heart';
+    el.textContent = items[Math.floor(Math.random()*items.length)];
+    el.style.cssText = `
+      left:${cx}px; top:${cy}px;
+      --tx:${Math.cos(angle)*dist}px;
+      --ty:${Math.sin(angle)*dist - 60}px;
+      animation-delay:${rand(0,.3)}s;
+      font-size:${rand(1,2.2)}rem;
+    `;
+    burst.appendChild(el);
+    setTimeout(()=>el.remove(), 1600);
+  }
+}
+
+function rand(a,b){ return a+Math.random()*(b-a); }
+
+/* ── STAGGER NAME TAGS ── */
+document.querySelectorAll('.name-tag').forEach((el,i)=>{
+  el.style.setProperty('--nd', (i * 0.07) + 's');
+});
+
+const nameIO = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.name-tag').forEach(tag=>{ tag.style.animationPlayState='running'; });
+      nameIO.unobserve(e.target);
+    }
+  });
+},{threshold:.1});
+const grid = document.getElementById('names-grid');
+if(grid){
+  grid.querySelectorAll('.name-tag').forEach(t=>{ t.style.animationPlayState='paused'; });
+  nameIO.observe(grid);
+}
+
+window.addEventListener('load',()=>{
+  setTimeout(()=>{ document.getElementById('paper').classList.add('visible'); },400);
+});
+</script>
+</body>
+</html>
